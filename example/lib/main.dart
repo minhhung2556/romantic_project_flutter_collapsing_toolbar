@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_collapsing_toolbar/flutter_collapsing_toolbar.dart';
+import 'package:material_ui/material_ui.dart';
 
-void main() => runApp(MyApp());
+void main() => runApp(const MyApp());
 
 const kSampleIcons = [
   Icons.track_changes_outlined,
@@ -11,33 +11,28 @@ const kSampleIcons = [
   Icons.account_box_outlined,
 ];
 const kSampleIconLabels = [
-  'Khuyến mãi',
-  'Lịch sử',
-  'Chuyển tiền',
-  'Nạp tiền',
-  'Tài khoản',
+  'Promotions',
+  'History',
+  'Transfer',
+  'Top up',
+  'Account',
 ];
 
-class MyApp extends StatefulWidget {
-  @override
-  _MyAppState createState() => _MyAppState();
-}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
-class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Example',
-      theme: ThemeData(
-        primarySwatch: Colors.red,
-      ),
-      home: Home(),
+      theme: ThemeData(colorSchemeSeed: Colors.red),
+      home: const Home(),
     );
   }
 }
 
 class Home extends StatefulWidget {
-  const Home({Key? key}) : super(key: key);
+  const Home({super.key});
 
   @override
   State<Home> createState() => _HomeState();
@@ -46,18 +41,16 @@ class Home extends StatefulWidget {
 class _HomeState extends State<Home> {
   final controller = ScrollController();
   double headerOffset = 0.0;
+
   @override
-  void initState() {
-    controller.addListener(() {
-      print('_MyAppState.initState.controller.offset: ${controller.offset}');
-    });
-    super.initState();
+  void dispose() {
+    controller.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final topPadding = MediaQuery.of(context).padding.top;
-    print('_HomeState.build.topPadding: $topPadding');
     return Scaffold(
       body: Container(
         margin: EdgeInsets.only(top: topPadding),
@@ -69,7 +62,7 @@ class _HomeState extends State<Home> {
                 controller: controller,
                 expandedHeight: 160,
                 collapsedHeight: 64,
-                decorationForegroundColor: Color(0xffd90000),
+                decorationForegroundColor: const Color(0xffd90000),
                 decorationBackgroundColor: Colors.white,
                 onCollapsing: (double offset) {
                   setState(() {
@@ -77,19 +70,19 @@ class _HomeState extends State<Home> {
                   });
                 },
                 leading: Container(
-                  margin: EdgeInsets.only(left: 12),
-                  padding: EdgeInsets.all(4),
-                  decoration: ShapeDecoration(
+                  margin: const EdgeInsets.only(left: 12),
+                  padding: const EdgeInsets.all(4),
+                  decoration: const ShapeDecoration(
                     color: Colors.white,
                     shape: CircleBorder(),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.person,
                     size: 24,
                     color: Colors.black38,
                   ),
                 ),
-                title: Text(
+                title: const Text(
                   'Romantic Developer',
                   style: TextStyle(
                     fontSize: 16,
@@ -101,21 +94,19 @@ class _HomeState extends State<Home> {
                   ElevatedButton(
                     onPressed: () {},
                     style: ButtonStyle(
-                      shape: MaterialStateProperty.all(CircleBorder()),
-                      backgroundColor: MaterialStateProperty.all(Colors.transparent),
-                      elevation: MaterialStateProperty.all(0.0),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Icon(
-                        Icons.search,
-                        color: Colors.white,
-                        size: 24,
+                      shape: WidgetStateProperty.all(const CircleBorder()),
+                      backgroundColor: WidgetStateProperty.all(
+                        Colors.transparent,
                       ),
+                      elevation: WidgetStateProperty.all(0.0),
+                    ),
+                    child: const Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Icon(Icons.search, color: Colors.white, size: 24),
                     ),
                   ),
                 ],
-                featureCount: 5,
+                featureCount: kSampleIcons.length,
                 featureIconBuilder: (context, index) {
                   return Icon(
                     kSampleIcons[index],
@@ -128,10 +119,7 @@ class _HomeState extends State<Home> {
                     kSampleIconLabels[index],
                     textAlign: TextAlign.center,
                     maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.white,
-                    ),
+                    style: const TextStyle(fontSize: 12, color: Colors.white),
                   );
                 },
                 featureOnPressed: (context, index) {},
@@ -141,18 +129,13 @@ class _HomeState extends State<Home> {
               child: Container(
                 color: Colors.white,
                 child: SingleChildScrollView(
-                  physics: BouncingScrollPhysics(),
+                  physics: const BouncingScrollPhysics(),
                   controller: controller,
                   child: Column(
                     children: [
-                      Container(
-                        height: headerOffset + MediaQuery.of(context).padding.top,
-                      ),
+                      SizedBox(height: headerOffset + topPadding),
                       Image.asset('assets/sample.jpg'),
-                      Container(
-                        height: 350,
-                        color: Colors.white,
-                      ),
+                      Container(height: 350, color: Colors.white),
                     ],
                   ),
                 ),

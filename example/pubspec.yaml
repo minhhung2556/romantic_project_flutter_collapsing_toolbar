@@ -1,25 +1,24 @@
 name: example
-description: A new Flutter application.
-
-version: 1.0.0+1
+description: Example app for flutter_collapsing_toolbar.
+publish_to: 'none'
 
 environment:
-  sdk: ">=2.12.0 <3.0.0"
-  flutter: ">=1.17.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   flutter:
     sdk: flutter
-
   flutter_collapsing_toolbar:
     path: ../
+  material_ui: ^1.12.0
 
 dev_dependencies:
+  flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
 
 flutter:
   uses-material-design: true
-
   assets:
     - assets/
