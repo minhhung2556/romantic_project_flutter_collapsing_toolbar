@@ -10,6 +10,14 @@ const kSampleIcons = [
   Icons.add_to_home_screen_outlined,
   Icons.account_box_outlined,
 ];
+const kSampleImages = [
+  'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=70',
+  'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=70',
+  'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=70',
+  'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=600&q=70',
+  'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=70',
+  'https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=70',
+];
 const kSampleIconLabels = [
   'Promotions',
   'History',
@@ -134,8 +142,19 @@ class _HomeState extends State<Home> {
                   child: Column(
                     children: [
                       SizedBox(height: headerOffset + topPadding),
-                      Image.asset('assets/sample.jpg'),
-                      Container(height: 350, color: Colors.white),
+                      for (final url in kSampleImages)
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.network(
+                              url,
+                              height: 220,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                 ),
