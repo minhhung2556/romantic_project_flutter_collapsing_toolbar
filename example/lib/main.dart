@@ -56,6 +56,17 @@ class _HomeState extends State<Home> {
     super.dispose();
   }
 
+  void _show(BuildContext context, String label) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Pressed: $label'),
+          duration: const Duration(milliseconds: 1200),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     final topPadding = MediaQuery.of(context).padding.top;
@@ -100,7 +111,7 @@ class _HomeState extends State<Home> {
                 ),
                 actions: [
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () => _show(context, 'Search'),
                     style: ButtonStyle(
                       shape: WidgetStateProperty.all(const CircleBorder()),
                       backgroundColor: WidgetStateProperty.all(
@@ -130,7 +141,9 @@ class _HomeState extends State<Home> {
                     style: const TextStyle(fontSize: 12, color: Colors.white),
                   );
                 },
-                featureOnPressed: (context, index) {},
+                featureOnPressed: (context, index) {
+                  _show(context, kSampleIconLabels[index]);
+                },
               ),
             ),
             Expanded(
