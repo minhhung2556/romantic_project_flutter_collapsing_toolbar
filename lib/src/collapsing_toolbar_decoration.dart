@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'common.dart';
 
@@ -18,26 +18,27 @@ class CollapsingToolbarDecoration extends StatelessWidget {
   /// It draws some overlay ellipses with [foregroundColor] on a background with [backgroundColor].
   /// [animationValue] is calculated by the scrolling offset, see also in [CollapsingToolbar].
   const CollapsingToolbarDecoration({
-    Key? key,
+    super.key,
     required this.child,
     required this.backgroundColor,
     required this.foregroundColor,
     required this.animationValue,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      child: Padding(
-        padding:
-            EdgeInsets.only(bottom: animationValue * _kDecorationElevation * 3),
-        child: child,
-      ),
       painter: _DefaultCollapsingToolbarDecorationPainter(
         backgroundColor: backgroundColor,
         foregroundColor: foregroundColor,
         animationValue: animationValue,
         elevation: _kDecorationElevation,
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(
+          bottom: animationValue * _kDecorationElevation * 3,
+        ),
+        child: child,
       ),
     );
   }
@@ -69,41 +70,61 @@ class _DefaultCollapsingToolbarDecorationPainter extends CustomPainter {
     canvas.drawRect(Rect.largest, Paint()..color = backgroundColor);
 
     canvas.drawPath(
-        Path()
-          ..addRRect(RRect.fromRectAndCorners(
-            Rect.fromLTWH(ovalW * -0.25, ovalH * 0.5 * -1, ovalW, ovalH),
-            bottomLeft: Radius.elliptical(ellipseX, ellipseY),
-            bottomRight: Radius.elliptical(ellipseX, ellipseY),
-          )),
-        Paint()..color = colorLighter);
+      Path()..addRRect(
+        RRect.fromRectAndCorners(
+          Rect.fromLTWH(ovalW * -0.25, ovalH * 0.5 * -1, ovalW, ovalH),
+          bottomLeft: Radius.elliptical(ellipseX, ellipseY),
+          bottomRight: Radius.elliptical(ellipseX, ellipseY),
+        ),
+      ),
+      Paint()..color = colorLighter,
+    );
 
     canvas.drawPath(
-        Path()
-          ..addRRect(RRect.fromRectAndCorners(
-            Rect.fromLTWH(ovalW * -0.25,
-                ovalH * 0.5 * -1 - elevation * animationValue, ovalW, ovalH),
-            bottomLeft: Radius.elliptical(ellipseX, ellipseY),
-            bottomRight: Radius.elliptical(ellipseX, ellipseY),
-          )),
-        Paint()..color = foregroundColor);
+      Path()..addRRect(
+        RRect.fromRectAndCorners(
+          Rect.fromLTWH(
+            ovalW * -0.25,
+            ovalH * 0.5 * -1 - elevation * animationValue,
+            ovalW,
+            ovalH,
+          ),
+          bottomLeft: Radius.elliptical(ellipseX, ellipseY),
+          bottomRight: Radius.elliptical(ellipseX, ellipseY),
+        ),
+      ),
+      Paint()..color = foregroundColor,
+    );
 
     canvas.drawPath(
-        Path()
-          ..addRRect(RRect.fromRectAndCorners(
-            Rect.fromLTWH(ovalW * -0.25 + (-ovalW * 0.25) * animationValue,
-                ovalH * 0.5 * -1 - elevation - ovalH * 0.15, ovalW, ovalH),
-            bottomRight: Radius.elliptical(ellipseY, ellipseY * 0.5),
-          )),
-        Paint()..color = colorDarker);
+      Path()..addRRect(
+        RRect.fromRectAndCorners(
+          Rect.fromLTWH(
+            ovalW * -0.25 + (-ovalW * 0.25) * animationValue,
+            ovalH * 0.5 * -1 - elevation - ovalH * 0.15,
+            ovalW,
+            ovalH,
+          ),
+          bottomRight: Radius.elliptical(ellipseY, ellipseY * 0.5),
+        ),
+      ),
+      Paint()..color = colorDarker,
+    );
 
     canvas.drawPath(
-        Path()
-          ..addRRect(RRect.fromRectAndCorners(
-            Rect.fromLTWH(ovalW * -0.25 + (-ovalW * 0.35) * animationValue,
-                ovalH * 0.5 * -1 - elevation - ovalH * 0.2, ovalW, ovalH),
-            bottomRight: Radius.elliptical(ellipseY, ellipseY * 0.5),
-          )),
-        Paint()..color = colorDarker1);
+      Path()..addRRect(
+        RRect.fromRectAndCorners(
+          Rect.fromLTWH(
+            ovalW * -0.25 + (-ovalW * 0.35) * animationValue,
+            ovalH * 0.5 * -1 - elevation - ovalH * 0.2,
+            ovalW,
+            ovalH,
+          ),
+          bottomRight: Radius.elliptical(ellipseY, ellipseY * 0.5),
+        ),
+      ),
+      Paint()..color = colorDarker1,
+    );
   }
 
   @override

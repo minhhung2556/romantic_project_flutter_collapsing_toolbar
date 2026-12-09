@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'collapsing_toolbar_decoration.dart';
 
@@ -48,12 +48,12 @@ class CollapsingToolbar extends StatefulWidget {
   ///
   /// [decorationBackgroundColor] & [decorationForegroundColor] are used to draw the default [CollapsingToolbarDecoration].
   const CollapsingToolbar({
-    Key? key,
+    super.key,
     required this.controller,
     required this.expandedHeight,
     required this.collapsedHeight,
     required this.onCollapsing,
-    this.animationCurve: Curves.easeIn,
+    this.animationCurve = Curves.easeIn,
     this.leading,
     this.title,
     this.actions,
@@ -61,17 +61,17 @@ class CollapsingToolbar extends StatefulWidget {
     required this.featureLabelBuilder,
     required this.featureCount,
     this.featureButtonStyle,
-    this.featureCollapsedFactor: 0.6,
+    this.featureCollapsedFactor = 0.6,
     required this.featureOnPressed,
-    this.horizontalPadding: 12,
-    this.verticalPadding: 12,
-    this.decorationBackgroundColor: _kDefaultBackgroundColor,
-    this.decorationForegroundColor: _kDefaultForegroundColor,
-    this.useDefaultDecoration: true,
-  }) : super(key: key);
+    this.horizontalPadding = 12,
+    this.verticalPadding = 12,
+    this.decorationBackgroundColor = _kDefaultBackgroundColor,
+    this.decorationForegroundColor = _kDefaultForegroundColor,
+    this.useDefaultDecoration = true,
+  });
 
   @override
-  _CollapsingToolbarState createState() => _CollapsingToolbarState();
+  State<CollapsingToolbar> createState() => _CollapsingToolbarState();
 }
 
 class _CollapsingToolbarState extends State<CollapsingToolbar> {
@@ -81,13 +81,13 @@ class _CollapsingToolbarState extends State<CollapsingToolbar> {
   @override
   void initState() {
     _toolbarHeight = widget.expandedHeight;
-    widget.controller.addListener(this._onScrolling);
+    widget.controller.addListener(_onScrolling);
     super.initState();
   }
 
   @override
   void dispose() {
-    widget.controller.removeListener(this._onScrolling);
+    widget.controller.removeListener(_onScrolling);
     super.dispose();
   }
 
@@ -106,11 +106,11 @@ class _CollapsingToolbarState extends State<CollapsingToolbar> {
 
   @override
   Widget build(BuildContext context) {
-    var body = Container(
+    var body = SizedBox(
       height: _toolbarHeight,
       child: Stack(
         children: [
-          Container(
+          SizedBox(
             height: widget.collapsedHeight,
             child: AppBar(
               primary: false,
@@ -123,9 +123,9 @@ class _CollapsingToolbarState extends State<CollapsingToolbar> {
               title: Opacity(
                 opacity: _animationValue,
                 child: Transform.scale(
-                  child: widget.title,
                   alignment: Alignment.centerLeft,
                   scale: _animationValue,
+                  child: widget.title,
                 ),
               ),
               actions: widget.actions,
@@ -133,22 +133,27 @@ class _CollapsingToolbarState extends State<CollapsingToolbar> {
           ),
           Align(
             alignment: Tween<Alignment>(
-                    end: Alignment.bottomCenter, begin: Alignment.topLeft)
-                .transform(_animationValue),
+              end: Alignment.bottomCenter,
+              begin: Alignment.topLeft,
+            ).transform(_animationValue),
             child: Padding(
               padding: EdgeInsetsTween(
-                  begin: EdgeInsets.only(
-                      left: widget.collapsedHeight,
-                      top: widget.verticalPadding),
-                  end: EdgeInsets.only(
-                    bottom: widget.verticalPadding,
-                    left: widget.horizontalPadding,
-                    right: widget.horizontalPadding,
-                  )).transform(_animationValue),
+                begin: EdgeInsets.only(
+                  left: widget.collapsedHeight,
+                  top: widget.verticalPadding,
+                ),
+                end: EdgeInsets.only(
+                  bottom: widget.verticalPadding,
+                  left: widget.horizontalPadding,
+                  right: widget.horizontalPadding,
+                ),
+              ).transform(_animationValue),
               child: Transform.scale(
                 alignment: Alignment.centerLeft,
-                scale: Tween(begin: widget.featureCollapsedFactor, end: 1.0)
-                    .transform(_animationValue),
+                scale: Tween(
+                  begin: widget.featureCollapsedFactor,
+                  end: 1.0,
+                ).transform(_animationValue),
                 child: Row(
                   children: List.generate(widget.featureCount, (index) {
                     return Expanded(
@@ -156,6 +161,18 @@ class _CollapsingToolbarState extends State<CollapsingToolbar> {
                         onPressed: () {
                           widget.featureOnPressed(context, index);
                         },
+                        style:
+                            widget.featureButtonStyle ??
+                            ButtonStyle(
+                              shape: WidgetStateProperty.all(
+                                const CircleBorder(),
+                              ),
+                              backgroundColor: WidgetStateProperty.all(
+                                Colors.transparent,
+                              ),
+                              elevation: WidgetStateProperty.all(0.0),
+                              padding: WidgetStateProperty.all(EdgeInsets.zero),
+                            ),
                         child: FittedBox(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
@@ -168,24 +185,18 @@ class _CollapsingToolbarState extends State<CollapsingToolbar> {
                                   scale: _animationValue,
                                   child: Padding(
                                     padding: EdgeInsets.only(
-                                        top: widget.verticalPadding * 0.7),
+                                      top: widget.verticalPadding * 0.7,
+                                    ),
                                     child: widget.featureLabelBuilder(
-                                        context, index),
+                                      context,
+                                      index,
+                                    ),
                                   ),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        style: widget.featureButtonStyle ??
-                            ButtonStyle(
-                              shape: MaterialStateProperty.all(CircleBorder()),
-                              backgroundColor:
-                                  MaterialStateProperty.all(Colors.transparent),
-                              elevation: MaterialStateProperty.all(0.0),
-                              padding:
-                                  MaterialStateProperty.all(EdgeInsets.zero),
-                            ),
                       ),
                     );
                   }),
