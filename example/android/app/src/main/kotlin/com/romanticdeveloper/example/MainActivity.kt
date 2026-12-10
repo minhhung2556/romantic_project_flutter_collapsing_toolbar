@@ -1,4 +1,4 @@
-package vn.hudastudio.example
+package com.romanticdeveloper.example
 
 import io.flutter.embedding.android.FlutterActivity
 
